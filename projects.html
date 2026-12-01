@@ -112,7 +112,97 @@
           </p>
         </div>
       </article>
-    </section>
+    <article class="project" id="packcheck">
+        <div class="project-number" aria-hidden="true">03</div>
+        <div style="min-width: 0;">
+          <p class="eyebrow">Georgia Tech · ECE 1100 Discovery Project</p>
+          <h2>PackCheck — An Arduino Packing Assistant</h2>
+
+          <h3>Project idea</h3>
+          <p>
+            I started with the idea of building a smart backpack that could tell
+            me whether I had everything I needed before leaving for class. My
+            original pitch used separate pressure sensors inside the backpack to
+            check several items. I narrowed the project to a desktop prototype
+            that checks my laptop, iPad, and notebook one at a time using one
+            ultrasonic sensor. This gave me a way to build and test the whole
+            process, from taking a measurement to showing the result.
+          </p>
+
+          <figure style="margin: 1.25rem 0;">
+            <img src="assets/packcheck/arduino-display.jpg"
+                 alt="Arduino LED matrix showing a square, an X, and a square."
+                 style="display: block; width: 100%; height: auto;">
+            <figcaption>My Arduino shows the laptop and notebook as packed and the iPad as missing.</figcaption>
+          </figure>
+
+          <h3>Build progress</h3>
+          <p>
+            I first wired the ultrasonic sensor to an Arduino UNO R4 WiFi and
+            checked the distance readings in the Serial Monitor. Once I could
+            get different readings from a nearby object and a farther wall, I
+            added prompts for the three items. The first working version took a
+            reading when I typed a command. I then wired the click switch on a
+            joystick module so I could take each measurement with a physical
+            button. Finally, I used the built-in LED matrix to show a dash for
+            an unchecked item, a square for packed, and an X for missing.
+          </p>
+
+          <h3>Test results and troubleshooting</h3>
+          <p>
+            In the run below, the laptop measured 12.6 cm and the notebook
+            measured 16.4 cm. Both were marked packed. The iPad check measured
+            27.6 cm and was marked missing. In a separate test, the iPad was
+            present but measured 23.5 cm, which also gave a missing result
+            because my cutoff was 20 cm. Seeing the number alongside the result
+            showed me how much the setup matters. The sensor can report whether
+            something is close, and the prompt tells me which item to present.
+            A nearby object could register for the wrong item if I ignored the
+            prompt.
+          </p>
+
+          <figure style="margin: 1.25rem 0;">
+            <img src="assets/packcheck/serial-results.png"
+                 alt="Serial Monitor results: laptop 12.6 cm packed, iPad 27.6 cm missing, notebook 16.4 cm packed."
+                 style="display: block; width: 100%; height: auto;">
+            <figcaption>My Serial Monitor screenshot shows the measured distances and final checklist from one complete run.</figcaption>
+          </figure>
+
+          <h3>ECE skills I gained</h3>
+          <p>
+            I practiced reading pin labels, wiring a sensor and a switch, and
+            following a signal from hardware into code. The Arduino sends a
+            trigger pulse and measures the sensor’s echo pulse. The program
+            converts that timing into centimeters and compares the result with
+            the cutoff. I also learned how the joystick’s switch changes a
+            digital input when pressed. Waiting for the switch to be released
+            keeps one click from advancing through multiple items. Keeping the
+            distances visible in the Serial Monitor helped me trace why each
+            result appeared on the board.
+          </p>
+
+          <details style="margin: 1.25rem 0;">
+            <summary>View my Arduino code screenshots</summary>
+            <ol>
+              <li><a href="assets/packcheck/code-1.png">Pin assignments and LED icons</a></li>
+              <li><a href="assets/packcheck/code-2.png">Prompts and checklist</a></li>
+              <li><a href="assets/packcheck/code-3.png">Distance cutoff and board setup</a></li>
+              <li><a href="assets/packcheck/code-4.png">Joystick click handling</a></li>
+            </ol>
+          </details>
+
+          <h3>Final thoughts</h3>
+          <p>
+            I liked seeing a switch press turn into a result I could read
+            immediately on the board. The project reinforced my interest in
+            the embedded systems side of Computing Hardware &amp; Emerging
+            Architectures because I got to work with both the wiring and the
+            program. If I continued PackCheck, I would test fixed positions for
+            each item so the distance readings would be more repeatable. I
+            would also explore automatic item identification so I could check
+            the items in any order.
+          </p>
+        </div></section>
 
     <section class="callout">
       <p class="eyebrow">Next Steps</p>
